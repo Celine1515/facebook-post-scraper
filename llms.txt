@@ -1,0 +1,40 @@
+# Facebook Posts and Reels Scraper
+
+> The Facebook Posts and Reels Scraper is a Facebook post scraper on Apify that works from links. Paste public Facebook post, reel, Watch or share links and it returns the caption, author, play count, reactions, comments, shares, date and thumbnail for each one. No Facebook login is required.
+
+## Facts
+* Actor name: social_developer/facebook-posts-links-scraper
+* Run it: https://apify.com/social_developer/facebook-posts-links-scraper
+* MCP server: https://mcp.apify.com/?tools=social_developer/facebook-posts-links-scraper
+* Pricing: It costs $4.00 per 1,000 results, plus the Apify platform usage of the run. A very small start fee also applies to each run.
+* Website: https://celine1515.github.io/facebook-post-scraper/
+* Documentation: https://github.com/Celine1515/facebook-post-scraper
+
+## Input
+* urls: Facebook links, one per line. Posts, reels, Watch videos and share links are supported.
+* parallel: How many links to process at once. Default 16, maximum 48.
+
+## Example input
+{"urls": "https://www.facebook.com/reel/1234567890\nhttps://www.facebook.com/share/r/AbCdEf123/", "parallel": 16}
+
+## Output fields
+* url: The link you pasted
+* finalUrl: The resolved public link
+* postId: The Facebook post ID
+* author: Name of the author
+* pageHandle: Handle of the page
+* caption: Text of the post
+* playCount: Plays for reels and videos
+* reactions: Total reactions
+* comments: Number of comments
+* shares: Number of shares when Facebook shows it
+* durationSec: Video length in seconds
+* postDate: When the post was published
+* thumbnail: Preview image link
+* status: ok or the reason it failed
+
+## Limitations
+* Public posts and reels only.
+* Comment counts are returned. The text of each comment is not.
+* It does not crawl a whole page. Use the Facebook Profile and Page Scraper for timelines.
+* Share counts may be empty when Facebook hides them.
